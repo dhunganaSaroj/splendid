@@ -1,0 +1,127 @@
+@use "../abstracts" as *;
+@use "../base/font" as *;
+
+.contact {
+    background-color: #fffcfb;
+    padding-top: 2rem;
+    .section__title {
+        margin-bottom: 1.5rem;
+        h2 {
+            @include typography(1.625rem, 700);
+            line-height: normal;
+        }
+    }
+    .form {
+        padding-bottom: clamp(3.125rem, 5vw, 5rem);
+        &__group {
+            margin-bottom: 1rem;
+            .l__button--primary {
+                padding: 0.75rem 2.375rem;
+            }
+        }
+        &-label {
+            @include typography(1rem, 400);
+            margin-bottom: 0.5rem;
+            color: #28283c;
+        }
+        &-select,
+        &-control {
+            border-radius: 0.5rem;
+            height: 2.625rem;
+            line-height: 2.625rem;
+            padding: 0 0.9375rem;
+            &::placeholder {
+                @include typography(0.875rem, 500);
+                color: #0000004d;
+            }
+        }
+        &-select {
+            color: #6c757d;
+            option:not([value=""]) {
+                color: #000 !important;
+            }
+            &:invalid {
+                color: #6c757d;
+            }
+        }
+        textarea {
+            height: 6.875rem;
+        }
+    }
+    &__info {
+        &--card {
+            margin-bottom: clamp(2.5rem, 7vw, 5rem);
+            @include flex-box(start, center, 1.25rem);
+            .icon {
+                @include hw(3.125rem, 3.125rem);
+                min-width: 3.125rem;
+                background-color: #19629d;
+                border-radius: 50%;
+                @include flex-center(0);
+                img {
+                    @include img(1.5rem, 1.5rem, contain);
+                }
+            }
+            .content {
+                h6 {
+                    @include typography(0.875rem, 400);
+                    margin-bottom: 0;
+                    color: #5e676d;
+                }
+                a {
+                    @include typography(clamp(1rem, 3vw, 1.625rem), 700);
+                    color: $secondary;
+                    text-decoration: none;
+                }
+            }
+        }
+    }
+}
+
+.office {
+    background: linear-gradient(to right, #ffffff, #fffcfb);
+    padding-top: clamp(3.125rem, 5vw, 4.75rem);
+    padding-bottom: clamp(3.125rem, 5vw, 6rem);
+    position: relative;
+    background-image: url('../images/banner/logistic-bg.png');
+   @include backgroundImg(center,no-repeat,cover);
+    .section__title {
+        h2 {
+            @include typography(clamp(2.5rem, 3vw, 2.8125rem), 700);
+        }
+    }
+    .tab__buttons--carousel {
+        .owl-nav {
+            @include positionBL(absolute, -40px, 0);
+            margin-top: 0 !important;
+            width: 100%;
+            button:hover {
+                background-color: $primary !important;
+            }
+        }
+    }
+}
+
+.tab {
+    &__buttons {
+        @include flex-between(center, 1rem);
+        background-color: $white;
+        border-radius: 3.125rem;
+        margin-bottom: 3.4375rem;
+        &--btn {
+            padding: 1rem clamp(1.25rem,4vw,3.5rem);
+            color: gray;
+            @include typography(1.25rem, 700);
+            border-radius: 2rem;
+            text-transform: capitalize;
+            white-space: nowrap;
+            @media (max-width:($breakpoint-1200)) {
+                padding-inline: 2rem;
+            }
+            &.active {
+                background-color: $primary;
+                color: $white;
+            }
+        }
+    }
+}

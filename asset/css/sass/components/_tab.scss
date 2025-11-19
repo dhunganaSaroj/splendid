@@ -1,0 +1,24 @@
+@use "../abstracts" as *;
+@use "../base/font" as *;
+
+.tab {
+   &__buttons {
+      list-style: none;
+      @include ul(0, 0);
+      &--btn {
+         cursor: pointer;
+         &:hover,
+         &.active {
+            color: $primary;
+         }
+      }
+   }
+   &__contents {
+      &--text {
+         display: none;
+         &.active {
+            display: block;
+         }
+      }
+   }
+}

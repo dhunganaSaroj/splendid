@@ -1,0 +1,105 @@
+@use "../abstracts" as *;
+@use "../base/font" as *;
+
+.about {
+   background: linear-gradient(to right, #ffffff, #fffcfb);
+
+   &__index {
+      background-color: $white;
+      padding-block: clamp(3.125rem, 6vw, 6.25rem);
+      .section__title {
+         max-width: 27.8125rem;
+         margin-bottom: clamp(2.5rem,6vw,5rem);
+         h2 {
+            @include typography(clamp(2.5rem, 4vw, 3.125rem), 700);
+         }
+      }
+   }
+   .text {
+      color: #535353;
+      @include typography(1rem, 300);
+   }
+   &__row {
+      border-radius: 1.25rem;
+      overflow: hidden;
+      &--content {
+         @include hw(20rem, 100%);
+         .box {
+            height: 100%;
+            padding: 1.5rem;
+            & :where(span, h6) {
+               color: $white;
+            }
+            span {
+               display: block;
+               @include typography(clamp(2rem, 4vw, 3.75rem), 700);
+               line-height: clamp(3rem,5vw,5rem);
+            }
+            h6 {
+               @include typography(1rem, 700);
+               max-width: 10rem;
+            }
+         }
+      }
+      &--img {
+         position: relative;
+         &::before {
+            content: "";
+            background-color: rgba(0, 0, 0, 0.4);
+            @include hw(100%, 100%);
+            @include positionTL(absolute, 0, 0);
+         }
+         img {
+            object-fit: cover;
+         }
+         .box {
+            @include positionTL(absolute, 0, 0);
+            background-color: transparent;
+         }
+      }
+      & > .row {
+         &:first-child {
+            margin-bottom: 1rem;
+            .primary {
+               background-color: #19629D;
+            }
+            .secondary {
+               background-color: #E17B53;
+            }
+         }
+         &:last-child {
+            flex-direction: row-reverse;
+            .primary {
+               background-color: #204F74;
+            }
+            .secondary {
+               background-color: #FB6800;
+            }
+         }
+      }
+   }
+}
+
+.offer {
+   margin-top: clamp(3.125rem,6vw,6.25rem);
+   margin-bottom: clamp(3.125rem,5vw,5rem);
+   .section__title {
+      margin-bottom: 2.5rem;
+      h2 {
+         @include typography(2rem,700);
+      }
+   }
+}
+
+.logistic {
+   padding-bottom: clamp(3.125rem,6vw,6.25rem);
+   padding-top: clamp(3.125rem,5vw,4.75rem);
+   background-image: url('../images/banner/logistic-bg.png');
+   @include backgroundImg(center,no-repeat,cover);
+   .section_title {
+      margin-bottom: clamp(3.125rem,4vw,3.375rem);
+      h2 {
+         @include typography(clamp(1.25rem,3vw,2.8125rem),700);
+      }
+   }
+}

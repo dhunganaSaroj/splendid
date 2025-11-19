@@ -1,0 +1,97 @@
+@use "../abstracts" as *;
+@use "../base/font" as *;
+
+.detail {
+   background-color: rgba(255, 87, 6, 0.03);
+   padding-top: clamp(3.125rem, 4vw, 3.375rem);
+   padding-bottom: clamp(3.125rem, 5vw, 6.125rem);
+   // background-image: linear-gradient(to bottom, #fffdfd 0%, #fff1e9 100%);
+   position: relative;
+   background-image: url('../images/bg/ellipse_6.svg');
+   @include backgroundImg(center,no-repeat,100%);
+   // &::after,
+   // &::before {
+   //    content: "";
+   //    @include hw(20.3125rem, 20.3125rem);
+   //    background-color: #F69365;
+   //    border-radius: 50%;
+   //    filter: blur(400px);
+   // }
+   // &::before {
+   //    @include positionTL(absolute, 0, 0);
+   // }
+   // &::after {
+   //    @include positionBR(absolute, 0, 0);
+   // }
+   .feature {
+      padding: clamp(1.25rem, 3vw, 2.5rem) clamp(1.25rem, 3vw, 2.375rem);
+      background-color: $white;
+      margin-bottom: 1.5rem;
+      border-radius: 1.25rem;
+      &__left {
+         span {
+            color: $primary;
+            @include typography(clamp(1.125rem, 2vw, 1.25rem), 700);
+            display: block;
+            margin-bottom: 0.5rem;
+         }
+         h3 {
+            @include typography(clamp(1.25rem, 3vw, 2rem), 700);
+            color: $secondary;
+            margin-bottom: 1.5rem;
+         }
+         p {
+            color: #5e676d;
+            @include typography(0.875rem, 400);
+         }
+      }
+      &__right {
+         background-color: #f6f9ff;
+         border-radius: 1.25rem;
+         padding: clamp(1.25rem, 3vw, 2.5rem);
+         height: 100%;
+         .icon {
+            @include hw(5rem, 5rem);
+            border-radius: 50%;
+            background-color: #19629d;
+            align-content: center;
+            margin-bottom: 1.5rem;
+            img {
+               @include img(1.75rem, 1.75rem, contain);
+               margin: auto;
+            }
+         }
+         h4 {
+            @include typography(1rem, 700);
+            color: $secondary;
+            text-transform: capitalize;
+            margin-bottom: 2rem;
+         }
+         ul {
+            @include ul(0, 0);
+            li {
+               list-style: none;
+               position: relative;
+               padding-left: 2.25rem;
+               margin-bottom: 1.25rem;
+               color: #5e676d;
+               @include typography(0.875rem, 400);
+               &:last-child {
+                  margin-bottom: 0;
+               }
+               &::before {
+                  content: "";
+                  background-image: url("../images/banner/icon/tick.png");
+                  @include backgroundImg(center, no-repeat, contain);
+                  @include hw(1.25rem, 1.25rem);
+                  @include positionTL(absolute, 0.125rem, 0);
+               }
+            }
+         }
+         p {
+            color: #5e676d;
+            @include typography(0.875rem, 400);
+         }
+      }
+   }
+}

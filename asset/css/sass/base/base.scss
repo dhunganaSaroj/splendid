@@ -1,0 +1,193 @@
+@use "../abstracts" as *;
+@use "../base/font" as *;
+
+.section {
+    &__title {
+        overflow: hidden;
+        margin-bottom: 2.5rem;
+        h6 {
+            font-family: $inter;
+            color: $primary;
+            @include typography(1.25rem, 700);
+            margin-bottom: 0.75rem;
+            display: inline-block;
+            position: relative;
+            text-transform: capitalize;
+            @include flex-start(1rem);
+            span {
+                @include typography(1.25rem, 700);
+                color: $secondary;
+                text-transform: uppercase;
+            }
+        }
+        h1,
+        h2 {
+            @include typography(clamp(2.5rem,4vw,3.25rem), 700);
+            text-transform: capitalize;
+            position: relative;
+            margin-bottom: 0;
+            color: $secondary;
+            line-height: clamp(3rem,5vw,4.375rem);
+            span {
+                color: $primary;
+            }
+        }
+        p {
+            @include typography(1rem, 400);
+            margin-top: 0.9375rem;
+        }
+        i {
+            color: #14e49a;
+            margin-right: 0.3125rem;
+            font-size: 0.875rem;
+        }
+    }
+}
+
+.social__icon {
+    @include flex-box(flex-start, center, 1.25rem);
+    @include ul(0, 0);
+    list-style-type: none;
+    li {
+        @include flex-box(center, center, 0);
+        transition: all 500ms ease;
+        border-radius: 50%;
+        @include hw(1.875rem, 1.875rem);
+        background-color: $offWhite;
+        a {
+            @include flex-box(center, center, 0);
+            color: $secondary;
+            transition: all 500ms ease;
+            text-decoration: none;
+            font-size: 0.9375rem;
+            i {
+                font-size: 0.9375rem;
+            }
+            & + a {
+                margin-left: 0.5rem;
+            }
+        }
+        &:hover {
+            border-color: $primary;
+            a {
+                color: $primary;
+            }
+        }
+    }
+}
+
+.breadcrumb__custom {
+    align-content: center;
+    span {
+        svg path {
+            fill: $primary;
+        }
+        color: $primary;
+        font-size: 32px;
+    }
+    a {
+        @include typography(1.375rem, 400);
+        color: rgba(0, 0, 0, 0.6);
+        text-decoration: none;
+        text-transform: capitalize;
+        &.active,
+        &:hover {
+            color: $primary;
+        }
+    }
+    &.active a {
+        color: $secondary;
+    }
+}
+
+// PAGINATION
+.pagination {
+    @include flex-box(center, center, 0);
+    .page {
+        &-link {
+            background-color: $secondary;
+            color: $white;
+        }
+        &-item.active {
+            .page-link {
+                background-color: $primary;
+                border-color: $white;
+            }
+        }
+    }
+}
+
+@keyframes slideDown {
+    0% {
+        transform: translateY(-100%);
+    }
+    100% {
+        transform: translateY(0%);
+    }
+}
+
+img {
+    @include img(100%, 100%, contain);
+    transition: all 0.3s ease;
+}
+
+.btn__group {
+    @include flex-start(1rem);
+}
+
+.d__flex {
+    @include flex-box(start,start,1rem);
+}
+.banner {
+    &__page {
+        background-image: url("/static/site-asset/images/banner.jpg");
+        @include backgroundImg(center,no-repeat,cover);
+        padding-block: 6.25rem;
+        text-align: center;
+        &::before {
+            content: "";
+            background-color: rgba(0, 0, 0, 0.8);
+            @include hw(100%, 100%);
+            @include positionTL(absolute, 0, 0);
+        }
+        &--content {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            max-width: 50rem;
+            margin: auto;
+            & :where(h1, h2, p) {
+                color: $white;
+            }
+            h2,
+            h1 {
+                @include typography(4.375rem, 600);
+                margin-bottom: 0.625rem;
+            }
+        }
+        &--crumb {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            border: 1px solid $white;
+            border-radius: 1.5625rem;
+            display: inline-block;
+            margin-top: 1.5rem;
+            padding: .5rem 1rem;
+            & :where(a,span) {
+                color: $white !important;
+            }
+            a {
+                @include typography(1.125rem,500);
+                text-decoration: none;
+                text-transform: capitalize;
+                &.active {
+                    color: $secondary !important;
+                }
+                &.link:hover {
+                    color: $primary !important;
+                }
+            }
+        }
+    }
+}

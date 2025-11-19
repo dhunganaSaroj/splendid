@@ -1,0 +1,51 @@
+@use "../abstracts" as *;
+@use "../base/font" as *;
+
+.boxes {
+   position: relative;
+   &::before {
+      content: '';
+      background-image: url("../images/bg/ellipse_2.svg");
+      @include backgroundImg(center, no-repeat, cover);
+      @include hw(100%,100%);
+      @include positionTL(absolute,-10%,0);
+      z-index: 1;
+   }
+}
+
+.work {
+   position: relative;
+   z-index: 2;
+   background-color: $white;
+   border-radius: 1.25rem;
+   margin-bottom: clamp(3.125rem, 5vw, 5rem);
+   padding-top: clamp(3.125rem, 5vw, 5rem);
+   padding-bottom: clamp(3.125rem, 7vw, 6.25rem);
+   padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+   .section__title {
+      margin-bottom: clamp(2.5rem, 5vw, 4.8125rem);
+      h2 {
+         font-size: clamp(2.5rem, 3vw, 2.8125rem);
+      }
+   }
+   &__list {
+      position: relative;
+      .col {
+         &:nth-child(1) {
+            .work__card::before {
+               background-image: url("../images/icon/work-bg-1.png");
+            }
+         }
+         &:nth-child(2) {
+            .work__card::before {
+               background-image: url("../images/icon/work-bg-2.png");
+            }
+         }
+         &:nth-child(3) {
+            .work__card::before {
+               background-image: url("../images/icon/work-bg-3.png");
+            }
+         }
+      }
+   }
+}

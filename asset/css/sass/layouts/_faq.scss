@@ -1,0 +1,91 @@
+@use "../abstracts" as *;
+@use "../base/font" as *;
+
+.faq {
+   @include hw(100%, 100%);
+   @include backgroundImg(center, no-repeat, cover);
+   padding-block: clamp(3.125rem, 5vw, 5rem);
+   margin-bottom: 2rem;
+   .section__title {
+      margin-bottom: clamp(2.5rem, 4vw, 3.75rem);
+      h2 {
+         @include typography(clamp(2.5rem, 3vw, 2.8125rem), 700);
+      }
+   }
+   .accordion {
+      position: relative;
+      z-index: 1;
+      &__item {
+         background-color: $white;
+         margin-bottom: 2rem;
+         border-radius: 1.25rem;
+         padding: clamp(1.25rem, 3vw, 2.5rem);
+         &:last-child {
+            margin-bottom: 0;
+         }
+         &--title {
+            position: relative;
+            @include typography(clamp(1.25rem, 3vw, 2rem), 700);
+            cursor: pointer;
+            padding-right: 3rem;
+            color: $secondary;
+            .icon {
+               @include hw(2.25rem,2.25rem);
+               min-width: 2.25rem;
+               display: block;
+               background-color: $primary;
+               border-radius: 50%;
+               @include flex-center(0);
+               @include positionTR(absolute, .3125rem, 0.625rem);
+               transition: all 0.3s ease;
+               @media (max-width:($breakpoint-991)) {
+                  @include hw(2rem,2rem);
+                  min-width: 2rem;
+                  top: 0;
+               }
+               i {
+                  font-size: 1.375rem;
+                  color: $white;
+                  @media (max-width:($breakpoint-991)) {
+                     font-size: 1rem;
+                  }
+                  &.fa-minus {
+                     display: none;
+                  }
+               }
+            } 
+         }
+         &--content {
+            display: none;
+            p {
+               @include typography(1rem, 400);
+               color: #5E676D;
+            }
+         }
+         &.active {
+            .accordion__item--title {
+               color: $primary;
+               margin-bottom: 1rem;
+               .icon {
+                  i {
+                     &.fa-minus {
+                        display: block;
+                     }
+                     &.fa-plus {
+                        display: none;
+                     }
+                  }
+               }
+               i {
+                  transform: rotate(180deg);
+               }
+            }
+         }
+         &:hover {
+            .accordion__item--title .icon  {
+               background-color: #FFBBA0;
+            }
+         }
+      }
+   }
+}

@@ -1,0 +1,361 @@
+@use "../abstracts" as *;
+@use "../base/font" as *;
+
+.facility {
+  padding-top: clamp(3.125rem, 5vw, 5rem);
+  margin-bottom: 1.25rem;
+  position: relative;
+  .section__title {
+    margin-bottom: clamp(2.5rem, 4vw, 3.75rem);
+    h2 {
+      @include typography(clamp(2.5rem, 3vw, 2.8125rem), 700);
+    }
+  }
+  .list {
+    @include ul(0, 0);
+    margin-top: 4.375rem;
+    background-color: #f6f9ff;
+    border-radius: 1.25rem;
+    padding: 0.625rem 1.5rem;
+    @include flex-between(center, clamp(1rem, 3vw, 2rem));
+    flex-wrap: wrap;
+    @media (max-width:($breakpoint-1400)) {
+      gap: 1.5rem;
+    }
+    @media (max-width:($breakpoint-1300)) {
+      gap: 1rem;
+    }
+    @media (max-width:($breakpoint-1200)) {
+      margin-top: 0;
+    }
+    @media (max-width:($breakpoint-991)) {
+      margin-bottom: 1.25rem;
+      margin-top: 0;
+    }
+    li {
+      list-style: none;
+    }
+    &__icon {
+      @include flex-center(0.375rem);
+      img {
+        @include img(2.25rem, 2.25rem, contain);
+      }
+      h6 {
+        @include typography(1rem, 500);
+        text-transform: capitalize;
+        color: #011524;
+        margin-bottom: 0;
+      }
+    }
+  }
+  &__index {
+    .section__title p {
+      display: none;
+    }
+    .list {
+      margin-top: 0;
+    }
+  }
+  &__page {
+    position: relative;
+    &::before {
+      content: '';
+      background-image: url('../images/bg/ellipse_5.svg');
+      @include backgroundImg(center,no-repeat,contain);
+      @include hw(56.25rem,56.25rem);
+      @include positionTL(absolute,0,-11.25rem);
+    }
+  }
+}
+
+.facility__map {
+  position: relative;
+  .dropdown {
+    @include positionTR(absolute, 1.375rem, 2.75rem);
+    z-index: 999;
+    width: 15.75rem;
+    @media (max-width:($breakpoint-767)) {
+      right: 1rem;
+      width: 12rem;
+    }
+    &-toggle {
+      padding: 1.3125rem 1.5rem;
+      background-color: $white;
+      width: 100%;
+      border: none;
+      border-radius: 0.625rem;
+      color: #011524;
+      @include typography(1rem, 500);
+      box-shadow: 0px 4px 32px 0px #00000014;
+      @include flex-center(1rem);
+      img {
+        @include img(0.75rem, 1.125rem, contain);
+      }
+      &::after {
+        display: none;
+      }
+    }
+    &-menu {
+      border: none;
+      width: 100%;
+      padding: 1.5rem 1.25rem;
+      background-color: $white;
+      box-shadow: 0px 4px 32px 0px #00000014;
+      max-height: 43.75rem;
+      overflow-y: auto;
+      &-filter {
+        padding-bottom: 1rem;
+        margin-bottom: 1rem;
+        border-bottom: 1px solid #e5e5e5;
+        border-radius: 0.625rem;
+        &:last-child {
+          margin-bottom: 0;
+          padding-bottom: 0;
+          border: none;
+        }
+        h4 {
+          color: $secondary;
+          @include typography(clamp(1.125rem,3vw,1.625rem), 700);
+          margin-bottom: 1rem;
+        }
+        .form-check {
+          margin-bottom: 1rem;
+          &:last-child {
+            margin-bottom: 0;
+          }
+          &-label {
+            @include typography(0.875rem, 400);
+            color: #5e676d;
+          }
+        }
+      }
+    }
+  }
+  #map {
+    @include hw(50rem, 100%);
+    @media (max-width:($breakpoint-1100)) {
+      height: 43.75rem;
+    }
+    @media (max-width:($breakpoint-991)) {
+      height: 37.5rem;
+    }
+    @media (max-width:($breakpoint-767)) {
+      height: 31.25rem;
+    }
+  }
+  .marker-dot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    img {
+      @include img(2.5rem, 2.5rem, contain);
+    }
+  }
+  .popup-card {
+    text-align: center;
+    &-head {
+      @include flex-center(0.3125rem);
+      margin-bottom: 0.5rem;
+      img {
+        @include img(1.5rem, 1.5rem, contain);
+      }
+      h3 {
+        @include typography(0.75rem, 700);
+        margin-bottom: 0;
+        text-transform: uppercase;
+      }
+    }
+    &-body {
+      h4 {
+        text-transform: capitalize;
+        @include typography(1rem, 500);
+        margin-bottom: 0;
+      }
+      p {
+        @include typography(0.6875rem, 300);
+        margin-top: 0 !important;
+      }
+    }
+  }
+}
+
+.leaflet-popup-content {
+  margin: 0 !important;
+  padding: 1rem 1.25rem;
+}
+.leaflet-container a.leaflet-popup-close-button {
+  display: none;
+}
+
+/* SIDE PANEL */
+.side-panel {
+  @include positionTR(fixed, 5.5rem, -100%);
+  max-width: 50%;
+  width: 100%;
+  height: calc(100vh - 5.5rem);
+  overflow-y: auto;
+  background: white;
+  box-shadow: -4px 0 20px rgba(0, 0, 0, 0.2);
+  padding: 4rem;
+  padding-right: 4.6875rem;
+  transition: 0.35s ease;
+  z-index: 9999;
+  border-radius: 1.25rem 0 0 1.25rem;
+  @media (max-width:($breakpoint-991)) {
+    max-width: 80%;
+  }
+  @media (max-width:($breakpoint-767)) {
+    max-width: 100%;
+    padding: 1rem;
+  }
+  &.active {
+    right: 0;
+  }
+  .close-btn {
+    @include hw(2.6875rem, 2.6875rem);
+    align-content: center;
+    text-align: center;
+    background-color: #f2f4f7;
+    border-radius: 50%;
+    @include positionTR(absolute, 1.5625rem, 1.5625rem);
+  }
+  .title {
+    @include typography(clamp(1.25rem, 3vw, 2rem), 700);
+    margin-bottom: 0.5rem;
+    color: $secondary;
+  }
+  .address {
+    @include typography(1rem, 400);
+    margin-bottom: clamp(2re, 3vw, 2.5rem);
+    color: #5e676d;
+  }
+  .type {
+    @include flex-box(start, start, 2.5rem);
+    margin-bottom: 2.5rem;
+    > div {
+      min-width: 9.0625rem;
+    }
+    span {
+      color: #5e676d;
+      @include typography(0.875rem, 400);
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+    .icon {
+      @include flex-box(start, center, 0.5rem);
+      img {
+        @include img(1.625rem, 1.625rem, contain);
+      }
+      h4 {
+        @include typography(1.25rem, 700);
+        color: $secondary;
+        margin-bottom: 0;
+        text-transform: capitalize;
+      }
+    }
+  }
+  .sidelist {
+    h5 {
+      @include typography(0.875rem, 400);
+      color: #5e676d;
+      margin-bottom: 1rem;
+    }
+    ul {
+      @include ul(0, 0);
+      li {
+        list-style: none;
+        position: relative;
+        padding-left: 2.25rem;
+        @include typography(1rem, 400);
+        color: $secondary;
+        margin-bottom: 1.125rem;
+        &::before {
+          content: "";
+          background-image: url(../images/banner/icon/tick.png);
+          background-position: center;
+          background-repeat: no-repeat;
+          background-size: contain;
+          height: 1.25rem;
+          width: 1.25rem;
+          overflow: hidden;
+          position: absolute;
+          top: 0.125rem;
+          left: 0;
+        }
+      }
+    }
+  }
+  .contacts {
+    margin-top: 2.5rem;
+    h3 {
+      @include typography(0.875rem, 400);
+      color: #5e676d;
+      margin-bottom: 1.5rem;
+    }
+    &_card {
+      @include flex-start(0.5rem);
+      img {
+        @include img(3.125rem, 3.125rem, contain);
+        min-width: 3.125rem;
+      }
+      h5 {
+        @include typography(0.875rem, 400);
+        margin-bottom: 0.25rem;
+        color: #5e676d;
+      }
+      p {
+        @include typography(clamp(1rem, 3vw, 1.25rem) !important, 700);
+        margin-bottom: 0rem;
+        color: $secondary;
+      }
+    }
+  }
+}
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(4px);
+  z-index: 9000;
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.3s ease;
+  cursor: pointer;
+  &-close-label {
+    position: fixed;
+    top: 0;
+    left: 0;
+    transform: translate(-50%, -50%) scale(1);
+    padding: 6px 10px;
+    pointer-events: none;        /* must not block clicks */
+    transition: transform .12s ease, background-color .12s ease, color .12s ease;
+    will-change: transform;
+    opacity: 0;
+    z-index: 1001;               /* above overlay */
+    white-space: nowrap;
+    user-select: none;
+    &.hover-target {
+      transform: translate(-50%, -180%) scale(1.12);
+      background: #ff3b30;
+      color: #fff;
+    }
+  }
+  &.active {
+    opacity: 1;
+    pointer-events: auto;
+    .overlay-close-label {
+      opacity: 1;
+    }
+  }
+}
+
+
+.blur {
+  filter: blur(4px);
+  pointer-events: none;
+}

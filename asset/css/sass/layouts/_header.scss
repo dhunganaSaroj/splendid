@@ -1,0 +1,799 @@
+@use "../abstracts" as *;
+@use "../base/font" as *;
+
+.main-menu .main-menu__list,
+.main-menu .main-menu__list > li > ul,
+.main-menu .main-menu__list > li > ul > li > ul {
+    @include ul(0, 0);
+    list-style-type: none;
+    display: none;
+}
+
+@media (min-width: 992px) {
+    .main-menu .main-menu__list,
+    .main-menu .main-menu__list > li > ul,
+    .main-menu .main-menu__list > li > ul > li > ul {
+        display: flex;
+    }
+}
+
+.main-menu {
+    .main-menu__list {
+        & > li {
+            position: relative;
+
+            & > ul,
+            & > ul > li > ul {
+                @include positionTL(absolute, 100%, 0);
+                min-width: 15.625rem;
+                flex-direction: column;
+                justify-content: flex-start;
+                align-items: flex-start;
+                @include visibility(hidden, 0);
+                transform-origin: top center;
+                transform: scaleY(0);
+                transition:
+                    opacity 500ms ease,
+                    visibility 500ms ease,
+                    transform 700ms ease;
+                z-index: 99;
+                background-color: #fff;
+                box-shadow: 0px 10px 60px 0px rgba(0, 0, 0, 0.07);
+            }
+
+            & + li {
+                margin-left: clamp(1rem, 3vw, 2.5rem);
+
+                @media (max-width: ($breakpoint-1400)) {
+                    margin-left: 1.5rem;
+                }
+
+                @media (max-width: ($breakpoint-1300)) {
+                    margin-left: 1rem;
+                }
+
+                @media (max-width: ($breakpoint-1100)) {
+                    margin-left: 0.625rem;
+                }
+            }
+
+            & > a {
+                @include typography(clamp(0.875rem, 3vw, 1rem), 400);
+                text-decoration: none;
+                @include flex-box(flex-start, center, 0);
+                color: $secondary;
+                text-transform: capitalize;
+                position: relative;
+                transition: all 500ms ease;
+
+                &.active,
+                &:hover {
+                    color: $primary !important;
+                    // border-bottom: 1px solid $white;
+                    // &::after {
+                    //     color: $white;
+                    // }
+                }
+            }
+
+            &.dropdown {
+                & > a {
+                    padding-right: 0.9375rem;
+
+                    &:after {
+                        @include positionTR(absolute, 52%, 0);
+                        font-family: "Font Awesome 5 Free";
+                        content: "\f107";
+                        font-size: 0.875rem;
+                        color: $secondary;
+                        transform: translateY(-50%);
+                        font-weight: 700;
+                        z-index: 1;
+                        transition: all 500ms ease;
+                    }
+
+                    &.active,
+                    &:hover {
+                        &::after {
+                            color: $primary;
+                        }
+                    }
+                }
+            }
+
+            & > ul {
+                & > li {
+                    & > ul {
+                        top: 0;
+                        left: 100%;
+
+                        & > li {
+                            & > ul {
+                                display: none;
+                            }
+                        }
+                    }
+                }
+            }
+
+            &:hover > ul,
+            & > ul > li:hover > ul {
+                opacity: 1;
+                visibility: visible;
+                -webkit-transform: scaleY(1) translateZ(0px);
+                transform: scaleY(1) translateZ(0px);
+            }
+
+            & > ul > li,
+            & > ul > li > ul > li {
+                flex: 1 1 100%;
+                width: 100%;
+                position: relative;
+                border-bottom: 1px solid rgba(21, 20, 34, 0.1);
+            }
+
+            & > ul > li:last-child,
+            & > ul > li > ul > li:last-child {
+                border-bottom: 0;
+            }
+
+            & > ul > li + li,
+            & > ul > li > ul > li + li {
+                border-top: 0;
+                margin-top: 0px;
+            }
+
+            & > ul > li > a,
+            & > ul > li > ul > li > a {
+                position: relative;
+                text-decoration: none;
+                font-size: 1rem;
+                line-height: 1.875rem;
+                color: #151422;
+                font-weight: 400;
+                display: flex;
+                padding: 0.625rem 1.25rem 0.625rem;
+                text-transform: capitalize;
+            }
+
+            & > ul > li.active > a,
+            & > ul > li:hover > a,
+            & > ul > li > ul > li:hover > a {
+                background-color: $primary;
+                color: #ffffff;
+            }
+        }
+    }
+}
+
+.main-menu {
+    .mobile-nav {
+        &__toggler {
+            position: relative;
+            display: inline-block;
+            @include typography(1.5rem, 500);
+            color: $white;
+            cursor: pointer;
+            transition: 500ms;
+            display: flex;
+            text-decoration: none;
+
+            &:hover {
+                color: $primary;
+            }
+        }
+    }
+}
+
+.mobile-nav {
+    &__wrapper {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        z-index: 999;
+        transform: translateX(-100%);
+        transform-origin: left center;
+        transition: all 0.3s ease;
+        visibility: hidden;
+
+        .container {
+            padding-left: 0;
+            padding-right: 0;
+        }
+
+        &.expanded {
+            opacity: 1;
+            transform: translateX(0%);
+            visibility: visible;
+            transition: all 0.3s ease;
+
+            .mobile-nav__content {
+                opacity: 1;
+                visibility: visible;
+                transform: translateX(0);
+                transition: all 0.3s ease;
+            }
+        }
+    }
+
+    &__overlay {
+        @include positionTL(absolute, 0, 0);
+        right: 0;
+        bottom: 0;
+        background-color: #000000;
+        opacity: 0.5;
+        cursor: pointer;
+    }
+
+    &__content {
+        width: 18.75rem;
+        background-color: #fdfffc;
+        z-index: 10;
+        position: relative;
+        height: 100%;
+        overflow-y: auto;
+        padding: 1.875rem 0.9375rem;
+        @include visibility(0, hidden);
+        transform: translateX(-100%);
+        transition:
+            opacity 500ms ease 0ms,
+            visibility 500ms ease 0ms,
+            transform 500ms ease 0ms;
+
+        .logo-box {
+            margin-bottom: 2rem;
+            display: inline-block;
+
+            img {
+                @include img(4rem, auto, contain);
+            }
+        }
+    }
+
+    &__close {
+        @include positionTR(absolute, 1.25rem, 0.9375rem);
+        font-size: 1.125rem;
+        cursor: pointer;
+    }
+}
+
+.mobile-nav__content {
+    .main-menu__list {
+        @include ul(0, 0);
+        list-style-type: none;
+
+        & > li > ul,
+        & > li > ul > li > ul {
+            @include ul(0, 0);
+            list-style-type: none;
+            display: none;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-left: 0.5em;
+        }
+
+        & > li:not(:last-child),
+        & > li > ul > li:not(:last-child),
+        & > li > ul > li > ul > li:not(:last-child) {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        & > li > a > .main-menu-border {
+            display: none !important;
+        }
+
+        & > li > a,
+        & > li > ul > li > a,
+        & > li > ul > li > ul > li > a {
+            @include flex-box(space-between, center, 0);
+            line-height: 1.875rem;
+            color: $black;
+            @include typography(0.875rem, 500);
+            height: 2.875rem;
+            text-decoration: none;
+            transition: 500ms;
+        }
+    }
+}
+
+.mobile-nav__content
+    .main-menu__list
+    > li
+    > a.expanded
+    .mobile-nav__content
+    .main-menu__list
+    > li
+    > ul
+    > li
+    > a.expanded
+    .mobile-nav__content
+    .main-menu__list
+    > li
+    > ul
+    > li
+    > ul
+    > li
+    > a.expanded {
+    color: $primary;
+}
+
+.mobile-nav__content .main-menu__list {
+    li a.expanded {
+        color: $primary;
+    }
+
+    & > li > a > button,
+    & > li > ul > li > a > button,
+    & > li > ul > li > ul > li > a > button {
+        @include hw(1.875rem, 1.875rem);
+        @include flex-box(center, center, 0);
+        // background-color: $primary;
+        // color: #fff;
+        border: none;
+        outline: none;
+        text-align: center;
+        // transform: rotate(-90deg);
+        transition: transform 500ms ease;
+        padding: 0;
+
+        .fa-minus {
+            display: none;
+        }
+    }
+
+    & > li > a > button.expanded,
+    & > li > ul > li > a > button.expanded,
+    & > li > ul > li > ul > li > a > button.expanded {
+        // transform: rotate(0deg);
+        // background-color: #fff;
+        // color: $primary;
+        .fa-minus {
+            display: block;
+        }
+
+        .fa-plus {
+            display: none;
+        }
+    }
+
+    /* no menu after 2rd level dropdown */
+    & > li > ul > li > ul > li > a > button,
+    & > li > ul > li > ul > li > ul {
+        display: none !important;
+    }
+}
+
+.mobile-nav {
+    &__top {
+        @include flex-box(space-between, center, 0);
+        margin-bottom: 1.875rem;
+
+        .main-menu__login a {
+            color: $primary;
+        }
+    }
+
+    &__container {
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    &__social {
+        @include flex-box(flex-start, center, 0);
+
+        a {
+            position: relative;
+            @include flex-box(center, center, 1rem);
+            flex-wrap: wrap;
+            text-decoration: none;
+            color: $white;
+            @include hw(2.25rem, 2.25rem);
+            min-width: 2.25rem;
+            text-align: center;
+            border-radius: 50%;
+            background-color: $secondary;
+            transition: all 0.4s linear;
+
+            &:hover {
+                color: $primary;
+            }
+
+            & + a {
+                margin-left: 1rem;
+            }
+        }
+    }
+
+    &__contact {
+        margin-top: 1.25rem;
+        margin-bottom: 1.25rem;
+
+        li {
+            @include typography(0.875rem, 500);
+            position: relative;
+            @include flex-box(flex-start, center, 0);
+
+            & + li {
+                margin-top: 0.9375rem;
+            }
+
+            a {
+                color: $black;
+                text-decoration: none;
+                transition: 500ms;
+
+                &:hover {
+                    color: $primary;
+                }
+            }
+
+            & > i {
+                width: 1.875rem;
+                height: 1.875rem;
+                border-radius: 50%;
+                background-color: $primary;
+                @include flex-box(center, center, 0);
+                text-align: center;
+                font-size: 0.6875rem;
+                margin-right: 0.625rem;
+                color: #fff;
+            }
+        }
+    }
+}
+
+.mobile-nav__container .main-logo,
+.mobile-nav__container .topbar__buttons,
+.mobile-nav__container .main-menu__language,
+.mobile-nav__container .main-menu__login {
+    display: none;
+}
+
+.main-header-two {
+    display: block;
+    width: 100%;
+    transition: all 500ms ease;
+    z-index: 99999;
+    // box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.02);
+    // background-color: $white;
+    position: relative;
+
+    &__wrapper {
+        position: relative;
+        display: block;
+        z-index: 1;
+    }
+}
+
+.main-menu-two {
+    &__wrapper {
+        &-inner {
+            padding-inline: 0;
+            position: relative;
+            @include flex-box(space-between, center, 0);
+            flex-wrap: wrap;
+            z-index: 999;
+        }
+
+        &.sticky {
+            position: fixed;
+            top: 0;
+            animation: slideDown 0.5s;
+            z-index: 9;
+            width: 100%;
+            transition: all 0.5s ease;
+            box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.02);
+            background-color: $white;
+        }
+    }
+
+    &__logo {
+        position: relative;
+        display: block;
+
+        a {
+            position: relative;
+            @include flex-box(center, center, 0);
+        }
+    }
+
+    &__left {
+        // position: relative;
+        display: block;
+
+        .btn__group {
+            display: none;
+        }
+    }
+
+    &__main-menu-box {
+        // position: relative;
+        display: block;
+    }
+
+    &__right {
+        position: relative;
+        @include flex-box(flex-start, center, 0);
+        flex-wrap: wrap;
+
+        .trip__btn {
+            border: 1px solid #212832;
+            border-radius: 0.3125rem;
+            padding: 0.5625rem 1.125rem;
+            @include typography(1rem, 500);
+            color: #212832;
+            text-decoration: none;
+            transition: all 0.5s ease;
+
+            &:hover {
+                background-color: $secondary;
+                border-color: $secondary;
+                color: #ffffff;
+            }
+
+            @media (max-width: ($breakpoint-1400)) {
+                padding: 0.5rem;
+                font-size: 0.9375rem;
+            }
+
+            @media (max-width: ($breakpoint-1400)) {
+                font-size: 0.9063rem;
+            }
+        }
+    }
+
+    &__btn-box {
+        @include flex-box(end, center, 1rem);
+        position: relative;
+
+        & > ul {
+            @include ul(0, 0);
+            @include flex-box(end, center, 1rem);
+
+            li {
+                list-style: none;
+
+                a {
+                    text-decoration: none;
+                    color: #383838;
+                    display: flex;
+                    font-size: 1.5rem;
+                    position: relative;
+
+                    span {
+                        @include hw(1.0625rem, 1.0625rem);
+                        border-radius: 50%;
+                        background-color: $primary;
+                        color: $white;
+                        @include typography(0.625rem, 500);
+                        @include positionTR(absolute, -0.3125rem, -0.3125rem);
+                        @include flex-box(center, center, 0);
+                    }
+
+                    &:hover {
+                        color: $primary;
+                    }
+                }
+
+                .profile {
+                    .icon {
+                        color: #383838;
+                        font-size: 1.5rem;
+                    }
+
+                    .img {
+                        cursor: pointer;
+
+                        img {
+                            @include img(1.875rem, 1.875rem, cover);
+                            border-radius: 50%;
+                        }
+                    }
+
+                    & > ul {
+                        padding: 0;
+                        overflow: hidden;
+
+                        li {
+                            a {
+                                @include typography(0.875rem, 400);
+                                padding: 0.3125rem 0.875rem;
+
+                                &:active {
+                                    background-color: #f8f9fa;
+                                    color: $primary;
+                                }
+
+                                &:hover {
+                                    color: $primary;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        @media (max-width: ($breakpoint-767)) {
+            gap: 0.5rem;
+
+            ul {
+                gap: 0.5rem;
+            }
+        }
+    }
+}
+
+@media (min-width: 992px) {
+    .main-menu .mobile-nav__toggler {
+        display: none;
+    }
+}
+
+@media (min-width: 1200px) {
+    .mobile-nav__buttons {
+        display: none;
+    }
+}
+
+// extra
+.main {
+    &-header-two {
+        border-bottom: 1px solid #ffffff1a;
+        background-color: $white;
+        
+    }
+
+    &-menu {
+        &-two__logo {
+            img {
+                @include img(2.25rem, auto, contain);
+            }
+        }
+    }
+}
+
+.main-menu {
+    &-two__wrapper {
+        &.sticky {
+            .main-menu__list > li > a {
+                color: $black;
+
+                &.active {
+                    border-color: $black;
+                }
+            }
+        }
+    }
+
+    .main-menu__list > li {
+        position: static;
+        padding-block: 1.25rem;
+        align-content: center;
+        .l__button--border {
+            border-color: $primary;
+            color: $primary !important;
+            padding: 0.75rem clamp(1.25rem, 3vw, 2.375rem);
+            &:hover {
+                color: $white !important;
+            }
+        }
+        .mega__menu {
+            border-radius: 0 0 1.25rem 1.25rem;
+            @include positionTL(absolute, 100%, 0);
+            @include visibility(hidden, 0);
+            transform-origin: top center;
+            transform: scaleY(0);
+            transition:
+                opacity 500ms ease,
+                visibility 500ms ease,
+                transform 700ms ease;
+            z-index: 99;
+            background-color: #fff;
+            min-width: 100%;
+            &::before {
+                content: "";
+                position: fixed;
+                top: 0%;
+                left: 0;
+                width: 100%;
+                height: calc(100vh - 90px);
+                background: rgba(0, 0, 0, 0.45);
+                backdrop-filter: blur(4px);
+                @include visibility(hidden, 0);
+                z-index: 8;
+                pointer-events: none;
+                transition: 0.3s ease;
+            }
+            .box {
+                padding-block: 3.125rem;
+                background-color: $white;
+                z-index: 99;
+                position: relative;
+            }
+            &--left {
+                @include hw(25rem, 100%);
+                border-radius: 1.25rem;
+
+                img {
+                    object-fit: cover;
+                    transition: all 0.3s ease;
+                }
+            }
+
+            &--right {
+                padding-left: 5rem;
+                @include flex-between(start, 0);
+                column-gap: 1rem;
+                row-gap: 4rem;
+                width: 100%;
+                flex-wrap: wrap;
+
+                .menu {
+                    width: 40%;
+                    a {
+                        text-decoration: none;
+                    }
+                    h5 {
+                        position: relative;
+                        display: inline-block;
+                        padding-right: 1rem;
+                        @include typography(1.25rem, 700);
+                        margin-bottom: 0.25rem;
+                        color: $secondary;
+                        &::after {
+                            content: "\f061";
+                            color: $secondary;
+                            font-family: "Font Awesome 7 Free";
+                            font-weight: 900;
+                            @include positionTL(absolute, 0, 100%);
+                            transform: rotate(-45deg);
+                        }
+                    }
+                    p {
+                        @include typography(0.875rem, 400);
+                        color: #5e676d;
+                    }
+                    &:hover,
+                    &.active {
+                        h5 {
+                            color: $primary;
+                            &::after {
+                                color: $primary;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        &:hover {
+            .mega__menu {
+                @include visibility(visible, 1);
+                transform: scaleY(1) translateZ(0px);
+                &::before {
+                    @include visibility(visible, 1);
+                }
+            }
+            // .overlay {
+            //     @include visibility(visible, 1);
+            //     top: 0;
+            // }
+        }
+    }
+
+    .mobile-nav__login,
+    .mobile-nav__toggler {
+        @include hw(3.5rem, 3.5rem);
+        padding: 0.375rem;
+        color: $white !important;
+    }
+}
+
+.main-menu-two__wrapper-inner {
+    position: static;
+    @media (max-width: ($breakpoint-991)) {
+        padding-block: 1.125rem;
+    }
+}
