@@ -105,7 +105,7 @@ $('.service__carousel').owlCarousel({
    loop: true,
    margin: 30,
    responsiveClass: true,
-   autoplay: true,
+   autoplay: false,
    autoplayHoverPause: true,
    autoplaySpeed: 600,
    navText: [

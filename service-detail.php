@@ -3,19 +3,15 @@
 
 <div style="min-height: 50vh;">
    <!-- banner section start -->
-   <section class="banner">
+   <section class="banner banner__page">
       <div class="l__container">
-         <div class="row align-items-center">
-            <div class="col-lg-5">
-               <div class="banner__right">
-                  <h1>Warehousing & Storage</h1>
-                  <p>Our storage services offer secure facilities for your inventory. We provide ambient to refrigerated storage with expert oversight and continuous monitoring. With cold chain expertise across 4 continents, we deliver reliable solutions for your business.</p>
-               </div>
+         <div class="banner__page--flex">
+            <div class="banner__right">
+               <h1>Warehousing & Storage</h1>
+               <p>Our storage services offer secure facilities for your inventory. We provide ambient to refrigerated storage with expert oversight and continuous monitoring. With cold chain expertise across 4 continents, we deliver reliable solutions for your business.</p>
             </div>
-            <div class="col-lg-6 offset-lg-1">
-               <div class="banner__left">
-                  <img src="asset/images/banner/banner-2.png" alt="">
-               </div>
+            <div class="banner__left">
+               <img src="asset/images/banner/service-detail.png" alt="">
             </div>
          </div>
       </div>
@@ -26,7 +22,7 @@
    <section class="detail">
       <div class="l__container">
          <div class="feature">
-            <div class="row">
+            <div class="row g-2">
                <div class="col-xl-3 col-lg-4 mb-4 mb-lg-0">
                   <div class="feature__left">
                      <span>01</span>
@@ -35,7 +31,7 @@
                   </div>
                </div>
                <div class="col-xl-8 offset-xl-1 col-lg-8">
-                  <div class="row g-4">
+                  <div class="row g-3">
                      <div class="col-lg-6 col-md-6">
                         <div class="feature__right">
                            <div class="icon">
@@ -65,7 +61,7 @@
             </div>
          </div>
          <div class="feature">
-            <div class="row">
+            <div class="row g-2">
                <div class="col-xl-3 col-lg-4 mb-4 mb-lg-0">
                   <div class="feature__left">
                      <span>02</span>
@@ -74,7 +70,7 @@
                   </div>
                </div>
                <div class="col-xl-8 offset-xl-1 col-lg-8">
-                  <div class="row g-4">
+                  <div class="row g-3">
                      <div class="col-lg-6 col-md-6">
                         <div class="feature__right">
                            <div class="icon">
@@ -106,7 +102,7 @@
             </div>
          </div>
          <div class="feature">
-            <div class="row">
+            <div class="row g-2">
                <div class="col-xl-3 col-lg-4 mb-4 mb-lg-0">
                   <div class="feature__left">
                      <span>03</span>
@@ -115,7 +111,7 @@
                   </div>
                </div>
                <div class="col-xl-8 offset-xl-1 col-lg-8">
-                  <div class="row g-4">
+                  <div class="row g-3">
                      <div class="col-lg-6 col-md-6">
                         <div class="feature__right">
                            <div class="icon">
@@ -144,7 +140,7 @@
             </div>
          </div>
          <div class="feature">
-            <div class="row">
+            <div class="row g-2">
                <div class="col-xl-3 col-lg-4 mb-4 mb-lg-0">
                   <div class="feature__left">
                      <span>04</span>
@@ -153,7 +149,7 @@
                   </div>
                </div>
                <div class="col-xl-8 offset-xl-1 col-lg-8">
-                  <div class="row g-4">
+                  <div class="row g-3">
                      <div class="col-lg-6 col-md-6">
                         <div class="feature__right">
                            <div class="icon">
@@ -161,11 +157,11 @@
                            </div>
                            <h4>what we deliver</h4>
                            <ul>
-                              <li>Multi-temperature storage capabilities</li>
-                              <li>Continuous temperature monitoring</li>
-                              <li>Effective oversight and management</li>
-                              <li>Compliance documentation</li>
-                              <li>Complete temperature history logs</li>
+                              <li>Fully licensed facilities (select locations)</li>
+                              <li>Proper storage conditions</li>
+                              <li>Compliance with regulations</li>
+                              <li>Secure storage with restricted access/li>
+                              <li>Inventory tracking and reporting</li>
                            </ul>
                         </div>
                      </div>
@@ -175,7 +171,7 @@
                               <img src="asset/images/icon/feature-2.png" alt="">
                            </div>
                            <h4>Our advantage</h4>
-                           <p>Specialized in temperature-controlled storage and effective oversight with 24/7 inventory management on a global scale. Equipped with a cutting-edge WMS system, supported by an on-site IT team, accessible from anywhere. Splendid Group team members located in 4 continents and different time zones ensure continuous monitoring with immediate response.</p>
+                           <p>Licensed for handling wine and spirits (certain locations) with specialized storage capabilities. Equipped with a cutting-edge WMS system, supported by an on-site IT team, maintaining compliance documentation and tracking.</p>
                         </div>
                      </div>
                   </div>
@@ -183,7 +179,7 @@
             </div>
          </div>
          <div class="feature">
-            <div class="row">
+            <div class="row g-2">
                <div class="col-xl-3 col-lg-4 mb-4 mb-lg-0">
                   <div class="feature__left">
                      <span>05</span>
@@ -192,7 +188,7 @@
                   </div>
                </div>
                <div class="col-xl-8 offset-xl-1 col-lg-8">
-                  <div class="row g-4">
+                  <div class="row g-3">
                      <div class="col-lg-6 col-md-6">
                         <div class="feature__right">
                            <div class="icon">
@@ -200,11 +196,11 @@
                            </div>
                            <h4>what we deliver</h4>
                            <ul>
-                              <li>Refrigerated container connection</li>
-                              <li>Continuous oversight and monitoring</li>
-                              <li>Proper functionality assurance</li>
-                              <li>24/7 temperature monitoring</li>
-                              <li>Immediate response to issues</li>
+                              <li>Clean room environments</li>
+                              <li>Controlled conditions</li>
+                              <li>Contamination-free handling</li>
+                              <li>Documented environmental controls</li>
+                              <li>Access to specialized facilities</li>
                            </ul>
                         </div>
                      </div>
@@ -214,9 +210,7 @@
                               <img src="asset/images/icon/feature-2.png" alt="">
                            </div>
                            <h4>Our Advantage</h4>
-                           <p>
-                              Expertise in managing refrigerated containers with advanced monitoring systems integrated with our WMS. Splendid Group's global team ensures 24/7 oversight and immediate response, enabling efficient cold chain operations.
-                           </p>
+                           <p>Access to a clean room facility for controlled environments as part of our specialized infrastructure. Equipped with a cutting-edge WMS system for documentation and tracking.</p>
                         </div>
                      </div>
                   </div>
@@ -243,7 +237,7 @@
                <div class="item">
                   <div class="service__card">
                      <span>01</span>
-                     <h3>Inbound Logistics</h3>
+                     <h3>Inbound &nbsp;&nbsp;&nbsp; Logistics</h3>
                      <p>Quick l__container unloading and sorting moves products to inventory.</p>
                      <a href="" class="l__button l__button--border">Learn more</a>
                   </div>
@@ -251,14 +245,6 @@
                <div class="item">
                   <div class="service__card">
                      <span>02</span>
-                     <h3>Warehousing & Storage</h3>
-                     <p>Secure, temperature-controlled facilities with cold chain and clean room access.</p>
-                     <a href="" class="l__button l__button--border">Learn more</a>
-                  </div>
-               </div>
-               <div class="item">
-                  <div class="service__card">
-                     <span>03</span>
                      <h3>Inventory Management</h3>
                      <p>24/7 real-time inventory tracking powered by advanced WMS technology.</p>
                      <a href="" class="l__button l__button--border">Learn more</a>
@@ -266,9 +252,17 @@
                </div>
                <div class="item">
                   <div class="service__card">
-                     <span>04</span>
-                     <h3>Order Fulfillment</h3>
+                     <span>03</span>
+                     <h3>Order &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Fulfillment</h3>
                      <p>Expert pick & pack operations manage items to pallets with precision.</p>
+                     <a href="" class="l__button l__button--border">Learn more</a>
+                  </div>
+               </div>
+               <div class="item">
+                  <div class="service__card">
+                     <span>04</span>
+                     <h3>Warehousing & Storage</h3>
+                     <p>Secure, temperature-controlled facilities with cold chain and clean room access.</p>
                      <a href="" class="l__button l__button--border">Learn more</a>
                   </div>
                </div>
@@ -283,7 +277,7 @@
                <div class="item">
                   <div class="service__card">
                      <span>06</span>
-                     <h3>Outbound Logistic</h3>
+                     <h3>Outbound &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Logistic</h3>
                      <p>Freight consolidation and express shipping optimize delivery and cut costs.</p>
                      <a href="" class="l__button l__button--border">Learn more</a>
                   </div>

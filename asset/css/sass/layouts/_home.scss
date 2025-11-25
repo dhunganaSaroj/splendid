@@ -21,6 +21,9 @@
     &::before {
       background-image: url("../images/banner/hero-bg.jpg");
     }
+    .banner__right {
+      max-width: 41.75rem;
+    }
   }
   &__right {
     h1 {
@@ -28,7 +31,7 @@
       @include typography(clamp(3.125rem, 5vw, 4.5rem), 700);
       text-transform: capitalize;
       margin-bottom: 0;
-      line-height: 5.625rem;
+      line-height: clamp(4rem, 5vw, 5.625rem);
       letter-spacing: -0.125rem;
       span {
         color: $primary;
@@ -37,6 +40,7 @@
     p {
       margin-top: 1.5rem;
       color: #5e676d;
+      line-height: 1.625rem;
     }
   }
   &__left {
@@ -74,6 +78,32 @@
       &__three {
         @include positionBL(absolute, 0.625rem, 50%);
         transform: translateX(-10%);
+      }
+    }
+  }
+ 
+  &__page {
+    &--flex {
+      @include flex-box(space-between, center, 1rem);
+      @media (max-width: ($breakpoint-991)) {
+        flex-direction: column;
+      }
+      .banner__right {
+        max-width: 29.6875rem;
+        text-align: left;
+        flex: 1;
+        @media (max-width: ($breakpoint-991)) {
+          max-width: 100%;
+        }
+      }
+      .banner__left {
+        flex: 2;
+        img {
+          height: 38.625rem;
+          @media (max-width: ($breakpoint-767)) {
+            height: 100%;
+          }
+        }
       }
     }
   }
@@ -174,7 +204,7 @@
   padding-top: clamp(3.125rem, 8vw, 8.5625rem);
   padding-bottom: clamp(3.125rem, 6vw, 6.25rem);
   p {
-    color: #5E676D;
+    color: #5e676d;
   }
 }
 
@@ -186,7 +216,7 @@
     flex-direction: column;
     span {
       color: $primary;
-      @include typography(1.625rem,700);
+      @include typography(1.625rem, 700);
     }
     .section__title {
       margin-bottom: 1rem;

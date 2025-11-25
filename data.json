@@ -122,7 +122,7 @@
     "region": "North America",
     "country": "Canada",
     "address": "250 Front Street, Toronto",
-    "capabilities": ["Client Relations", "Technical Support"],
+    "capabilities": [],
     "service": ["Customer Service", "Sales Support"],
     "phone": "+1-416-600-7788",
     "email": "toronto.office@example.com",

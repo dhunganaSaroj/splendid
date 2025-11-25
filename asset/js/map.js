@@ -95,6 +95,13 @@ function openPanel(data) {
       capList.appendChild(li);
    });
 
+   const capSection = document.querySelector(".col-lg-6"); // Get the section element containing the list
+   if (capList.children.length === 0) {
+      capSection.style.display = "none"; // Hide the section
+   } else {
+      capSection.style.display = "block"; // Show the section if not empty
+   }
+
    const serviceList = document.getElementById("panelService");
    serviceList.innerHTML = "";
    data.service.forEach(s => {

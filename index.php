@@ -10,7 +10,7 @@
          <div class="row align-items-center">
             <div class="col-lg-6 col-xl-7">
                <div class="banner__right">
-                  <h1>global <span>supply chain solutions</span> for people on the move</h1>
+                  <h1>global <span>supply &nbsp;&nbsp; chain solutions</span> for people on the move</h1>
                </div>
             </div>
             <div class="col-lg-6 col-xl-5">

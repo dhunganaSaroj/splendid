@@ -1766,13 +1766,16 @@ img {
 .banner__index::before {
   background-image: url("../images/banner/hero-bg.jpg");
 }
+.banner__index .banner__right {
+  max-width: 41.75rem;
+}
 .banner__right h1 {
   color: #032642;
   font-size: clamp(3.125rem, 5vw, 4.5rem);
   font-weight: 700;
   text-transform: capitalize;
   margin-bottom: 0;
-  line-height: 5.625rem;
+  line-height: clamp(4rem, 5vw, 5.625rem);
   letter-spacing: -0.125rem;
 }
 .banner__right h1 span {
@@ -1781,6 +1784,7 @@ img {
 .banner__right p {
   margin-top: 1.5rem;
   color: #5e676d;
+  line-height: 1.625rem;
 }
 .banner__left img {
   height: 39.625rem;
@@ -1835,6 +1839,38 @@ img {
   bottom: 0.625rem;
   left: 50%;
   transform: translateX(-10%);
+}
+.banner__page--flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+@media (max-width: 991px) {
+  .banner__page--flex {
+    flex-direction: column;
+  }
+}
+.banner__page--flex .banner__right {
+  max-width: 29.6875rem;
+  text-align: left;
+  flex: 1;
+}
+@media (max-width: 991px) {
+  .banner__page--flex .banner__right {
+    max-width: 100%;
+  }
+}
+.banner__page--flex .banner__left {
+  flex: 2;
+}
+.banner__page--flex .banner__left img {
+  height: 38.625rem;
+}
+@media (max-width: 767px) {
+  .banner__page--flex .banner__left img {
+    height: 100%;
+  }
 }
 
 .service {
@@ -1944,7 +1980,7 @@ img {
 }
 .page__info--error p,
 .page__info p {
-  color: #5E676D;
+  color: #5e676d;
 }
 
 .page__info--error {
@@ -2125,7 +2161,7 @@ img {
 }
 .facility__map .dropdown-menu-filter h4 {
   color: #032642;
-  font-size: clamp(1.125rem, 3vw, 1.625rem);
+  font-size: 0.9375rem;
   font-weight: 700;
   margin-bottom: 1rem;
 }
@@ -2224,6 +2260,21 @@ img {
   transition: 0.35s ease;
   z-index: 9999;
   border-radius: 1.25rem 0 0 1.25rem;
+}
+@media (max-width: 1440px) {
+  .side-panel {
+    max-width: 60%;
+  }
+}
+@media (max-width: 1300px) {
+  .side-panel {
+    max-width: 65%;
+  }
+}
+@media (max-width: 1200px) {
+  .side-panel {
+    max-width: 70%;
+  }
 }
 @media (max-width: 991px) {
   .side-panel {
@@ -2798,6 +2849,7 @@ img {
   color: #5e676d;
   font-size: 0.875rem;
   font-weight: 400;
+  line-height: 1.5rem;
 }
 
 .boxes {
