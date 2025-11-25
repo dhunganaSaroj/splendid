@@ -642,7 +642,6 @@
     &-header-two {
         border-bottom: 1px solid #ffffff1a;
         background-color: $white;
-        
     }
 
     &-menu {
@@ -682,8 +681,8 @@
         .mega__menu {
             border-radius: 0 0 1.25rem 1.25rem;
             @include positionTL(absolute, 100%, 0);
-            @include visibility(hidden, 0);
             transform-origin: top center;
+            @include visibility(hidden, 0);
             transform: scaleY(0);
             transition:
                 opacity 500ms ease,
@@ -738,17 +737,32 @@
                     h5 {
                         position: relative;
                         display: inline-block;
-                        padding-right: 1rem;
                         @include typography(1.25rem, 700);
                         margin-bottom: 0.25rem;
                         color: $secondary;
+                        transition: 0.3s ease;
+
+                        &::before {
+                            content: "";
+                            @include hw(2px, 0);
+                            background-color: $primary;
+                            @include positionBL(absolute, 0, 0);
+                            transition: 0.3s ease;
+                        }
                         &::after {
-                            content: "\f061";
-                            color: $secondary;
-                            font-family: "Font Awesome 7 Free";
-                            font-weight: 900;
-                            @include positionTL(absolute, 0, 100%);
-                            transform: rotate(-45deg);
+                            content: '';
+                            padding-left: 0.5rem;
+                            @include positionTL(absolute, -0.25rem, 100%);
+                            transition: 0.9s ease;
+                            background-image: url('../images/icon/arrow.svg');
+                            @include backgroundImg(center,no-repeat,contain);
+                            @include hw(1.875rem,1.875rem);
+                            @include visibility(hidden,0);
+                            // content: "\f061";
+                        //     color: $secondary;
+                        //     font-family: "Font Awesome 7 Free";
+                        //     font-weight: 900;
+                        //     transform: rotate(-45deg);
                         }
                     }
                     p {
@@ -759,8 +773,11 @@
                     &.active {
                         h5 {
                             color: $primary;
+                            &::before {
+                                width: 100%;
+                            }
                             &::after {
-                                color: $primary;
+                                @include visibility(visible,1);
                             }
                         }
                     }

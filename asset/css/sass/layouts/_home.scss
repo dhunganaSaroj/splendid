@@ -28,6 +28,8 @@
       @include typography(clamp(3.125rem, 5vw, 4.5rem), 700);
       text-transform: capitalize;
       margin-bottom: 0;
+      line-height: 5.625rem;
+      letter-spacing: -0.125rem;
       span {
         color: $primary;
       }
@@ -84,6 +86,9 @@
   &__index {
     background-image: url("../images/bg/ellipse_1.svg");
     @include backgroundImg(center, no-repeat, 100%);
+    .section__title h2 {
+      line-height: clamp(3rem, 5vw, 5rem);
+    }
   }
   &__other {
     padding-top: clamp(3.125rem, 5vw, 5rem);
@@ -143,6 +148,7 @@
   z-index: 2;
   .section__title {
     margin-bottom: clamp(2.5rem, 4vw, 3.75rem);
+    max-width: 44.25rem;
     h2 {
       @include typography(clamp(2.5rem, 3vw, 2.8125rem), 700);
     }

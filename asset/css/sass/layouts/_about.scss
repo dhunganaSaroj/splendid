@@ -38,6 +38,7 @@
             h6 {
                @include typography(1rem, 700);
                max-width: 10rem;
+            line-height: 1.625rem;
             }
          }
       }

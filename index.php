@@ -8,12 +8,12 @@
    <section class="banner banner__index">
       <div class="l__container">
          <div class="row align-items-center">
-            <div class="col-lg-6">
+            <div class="col-lg-6 col-xl-7">
                <div class="banner__right">
-                  <h1>gloabl <span>supply chain solutions</span> for people on the move</h1>
+                  <h1>global <span>supply chain solutions</span> for people on the move</h1>
                </div>
             </div>
-            <div class="col-lg-6">
+            <div class="col-lg-6 col-xl-5">
                <div class="banner__left">
                   <img src="asset/images/banner/banner-1.png" alt="">
                   <div class="text text__one">
@@ -116,20 +116,16 @@
    <!-- integration section start -->
    <section class="integration" style="background-image:url('asset/images/bg/home_sectio_bg_4.jpg')">
       <div class="l__container">
-         <div class="row">
-            <div class="col-lg-7">
-               <div class="section__title">
-                  <h2>Building Transparent Supply Chains with Splendid Logistics</h2>
-               </div>
-            </div>
+         <div class="section__title">
+            <h2>Building Transparent Supply Chains with Splendid Logistics</h2>
          </div>
-         <div class="row">
+         <div class="row g-3">
             <div class="col-lg-6 mb-4 mb-lg-0">
                <div class="integration__img " style="background-image: url('asset/images/integration.jpg');">
                </div>
             </div>
             <div class="col-lg-6">
-               <div class="row row-cols-1 row-cols-sm-1 row-cols-md-2 row-cols-lg-2 g-4">
+               <div class="row row-cols-1 row-cols-sm-1 row-cols-md-2 row-cols-lg-2 g-3">
                   <div class="col">
                      <div class="integration__card">
                         <div class="integration__card--icon">
@@ -227,7 +223,7 @@
 
 </div>
 
-<?php include "include/ctar.php"; ?>
+<?php include "include/cta.php"; ?>
 
 <?php include "include/footer.php"; ?>
 <!-- Leaflet JS -->

@@ -19,16 +19,16 @@
                                                 <a href="service-detail.php">Inbound Logistics</a>
                                             </li>
                                             <li class="">
-                                                <a href="service-detail.php">Inventory Management</a>
-                                            </li>
-                                            <li class="">
-                                                <a href="service-detail.php">Value-Added Services</a>
-                                            </li>
-                                            <li class="">
                                                 <a href="service-detail.php">Outbound Logistic</a>
                                             </li>
                                             <li class="">
+                                                <a href="service-detail.php">Inventory Management</a>
+                                            </li>
+                                            <li class="">
                                                 <a href="service-detail.php">Order Fulfillment</a>
+                                            </li>
+                                            <li class="">
+                                                <a href="service-detail.php">Value-Added Services</a>
                                             </li>
                                             <li class="">
                                                 <a href="service-detail.php">Warehousing & Storage</a>
@@ -53,32 +53,32 @@
                                                                 </div>
                                                                 <div class="menu" data-image="https://images.pexels.com/photos/1169754/pexels-photo-1169754.jpeg">
                                                                     <a href="service-detail.php">
-                                                                        <h5>Warehousing</h5>
-                                                                        <p>Efficient storage solutions for your business needs and inventory management.</p>
+                                                                        <h5>Outbound Logistic</h5>
+                                                                        <p>Freight consolidation and express shipping optimize delivery and cut costs.</p>
+                                                                    </a>
+                                                                </div>
+                                                                <div class="menu" data-image="https://images.pexels.com/photos/1169754/pexels-photo-1169754.jpeg">
+                                                                    <a href="service-detail.php">
+                                                                        <h5>Inventory Management</h5>
+                                                                        <p>24/7 real-time inventory tracking powered by advanced WMS technology.</p>
                                                                     </a>
                                                                 </div>
                                                                 <div class="menu" data-image="https://images.pexels.com/photos/4246120/pexels-photo-4246120.jpeg">
                                                                     <a href="service-detail.php">
-                                                                        <h5>Transportation</h5>
-                                                                        <p>Reliable delivery services across multiple channels and destinations.</p>
+                                                                        <h5>Order Fulfillment</h5>
+                                                                        <p>Expert pick & pack operations manage items to pallets with precision.</p>
                                                                     </a>
                                                                 </div>
                                                                 <div class="menu" data-image="https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg">
                                                                     <a href="service-detail.php">
-                                                                        <h5>Supply Chain</h5>
-                                                                        <p>Complete supply chain management from source to customer delivery.</p>
+                                                                        <h5>Value-Added Services</h5>
+                                                                        <p>Repacking, relabeling, and customization services that enhance your products.</p>
                                                                     </a>
                                                                 </div>
                                                                 <div class="menu" data-image="https://images.pexels.com/photos/4246209/pexels-photo-4246209.jpeg">
                                                                     <a href="service-detail.php">
-                                                                        <h5>Distribution</h5>
-                                                                        <p>Strategic distribution networks ensuring timely product availability.</p>
-                                                                    </a>
-                                                                </div>
-                                                                <div class="menu" data-image="https://images.pexels.com/photos/4246199/pexels-photo-4246199.jpeg">
-                                                                    <a href="service-detail.php">
-                                                                        <h5>Freight Services</h5>
-                                                                        <p>International and domestic freight forwarding with competitive rates.</p>
+                                                                        <h5>Warehousing & Storage</h5>
+                                                                        <p> Secure, temperature-controlled facilities with cold chain and clean room access.</p>
                                                                     </a>
                                                                 </div>
                                                             </div>
