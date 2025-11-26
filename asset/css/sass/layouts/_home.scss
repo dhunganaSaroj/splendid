@@ -128,11 +128,15 @@
     position: static !important;
     .owl-stage-outer {
       position: static !important;
-      margin-right: -12.5rem;
+      margin-right: -36rem;
       @media screen {
       }
     }
     .owl {
+      &-stage {
+        display: flex;
+        padding-left: 2px;
+      }
       &-dots {
         display: flex;
         margin-top: 2.5rem;
@@ -184,10 +188,13 @@
     }
   }
   &__img {
-    @include hw(100%, 100%);
+    @include hw(100%, 95%);
     @include backgroundImg(center, no-repeat, cover);
     border-radius: 1.25rem;
     min-height: 31.25rem;
+    @media (max-width: ($breakpoint-991)) {
+      width: 100%;
+    }
     @media (max-width: ($breakpoint-767)) {
       height: auto;
     }

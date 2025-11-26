@@ -103,7 +103,7 @@ $('input[name=date_of_appointment]').attr('min', new Date().toISOString().substr
 
 $('.service__carousel').owlCarousel({
    loop: true,
-   margin: 30,
+   margin: 20,
    responsiveClass: true,
    autoplay: false,
    autoplayHoverPause: true,

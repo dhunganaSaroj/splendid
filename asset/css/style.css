@@ -1539,6 +1539,19 @@ img {
 }
 .integration__card--bg {
   background-color: #F6F9FF;
+  padding-inline: 2rem;
+}
+.integration__card--bg .integration__card--icon {
+  height: clamp(3.125rem, 5vw, 5rem);
+  width: clamp(3.125rem, 5vw, 5rem);
+  overflow: hidden;
+}
+.integration__card--bg .integration__card--icon img {
+  height: 1.5625rem;
+  width: 1.5625rem;
+  object-fit: contain;
+  transition: all 0.5s ease;
+  display: block;
 }
 .integration__card--icon {
   height: 3.125rem;
@@ -1895,7 +1908,11 @@ img {
 }
 .service__carousel .owl-stage-outer {
   position: static !important;
-  margin-right: -12.5rem;
+  margin-right: -36rem;
+}
+.service__carousel .owl-stage {
+  display: flex;
+  padding-left: 2px;
 }
 .service__carousel .owl-dots {
   display: flex;
@@ -1952,13 +1969,18 @@ img {
 }
 .integration__img {
   height: 100%;
-  width: 100%;
+  width: 95%;
   overflow: hidden;
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
   border-radius: 1.25rem;
   min-height: 31.25rem;
+}
+@media (max-width: 991px) {
+  .integration__img {
+    width: 100%;
+  }
 }
 @media (max-width: 767px) {
   .integration__img {
@@ -2115,9 +2137,9 @@ img {
   }
 }
 .facility__map .dropdown-toggle {
-  padding: 1.3125rem 1.5rem;
+  padding: 1.3125rem 0;
   background-color: #ffffff;
-  width: 100%;
+  width: 10.0625rem;
   border: none;
   border-radius: 0.625rem;
   color: #011524;
@@ -2128,6 +2150,7 @@ img {
   justify-content: center;
   align-items: center;
   gap: 1rem;
+  margin-left: auto;
 }
 .facility__map .dropdown-toggle img {
   height: 0.75rem;
@@ -2145,8 +2168,9 @@ img {
   padding: 1.5rem 1.25rem;
   background-color: #ffffff;
   box-shadow: 0px 4px 32px 0px rgba(0, 0, 0, 0.0784313725);
-  max-height: 43.75rem;
+  max-height: 38rem;
   overflow-y: auto;
+  transform: translate(0px, 4.25rem) !important;
 }
 .facility__map .dropdown-menu-filter {
   padding-bottom: 1rem;
@@ -2274,6 +2298,11 @@ img {
 @media (max-width: 1200px) {
   .side-panel {
     max-width: 70%;
+  }
+}
+@media (max-width: 1024px) {
+  .side-panel {
+    max-width: 80%;
   }
 }
 @media (max-width: 991px) {

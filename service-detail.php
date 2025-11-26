@@ -234,15 +234,15 @@
          </div>
          <div class="service__box">
             <div class="owl-carousel owl-theme service__carousel">
-               <div class="item">
+               <div class="item h-100">
                   <div class="service__card">
                      <span>01</span>
-                     <h3>Inbound &nbsp;&nbsp;&nbsp; Logistics</h3>
+                     <h3>Inbound Logistics</h3>
                      <p>Quick l__container unloading and sorting moves products to inventory.</p>
                      <a href="" class="l__button l__button--border">Learn more</a>
                   </div>
                </div>
-               <div class="item">
+               <div class="item h-100">
                   <div class="service__card">
                      <span>02</span>
                      <h3>Inventory Management</h3>
@@ -250,15 +250,15 @@
                      <a href="" class="l__button l__button--border">Learn more</a>
                   </div>
                </div>
-               <div class="item">
+               <div class="item h-100">
                   <div class="service__card">
                      <span>03</span>
-                     <h3>Order &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Fulfillment</h3>
+                     <h3>Order <br> Fulfillment</h3>
                      <p>Expert pick & pack operations manage items to pallets with precision.</p>
                      <a href="" class="l__button l__button--border">Learn more</a>
                   </div>
                </div>
-               <div class="item">
+               <div class="item h-100">
                   <div class="service__card">
                      <span>04</span>
                      <h3>Warehousing & Storage</h3>
@@ -266,7 +266,7 @@
                      <a href="" class="l__button l__button--border">Learn more</a>
                   </div>
                </div>
-               <div class="item">
+               <div class="item h-100">
                   <div class="service__card">
                      <span>05</span>
                      <h3>Value-Added Services</h3>
@@ -274,10 +274,10 @@
                      <a href="" class="l__button l__button--border">Learn more</a>
                   </div>
                </div>
-               <div class="item">
+               <div class="item h-100">
                   <div class="service__card">
                      <span>06</span>
-                     <h3>Outbound &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Logistic</h3>
+                     <h3>Outbound <br>Logistic</h3>
                      <p>Freight consolidation and express shipping optimize delivery and cut costs.</p>
                      <a href="" class="l__button l__button--border">Learn more</a>
                   </div>

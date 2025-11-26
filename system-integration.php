@@ -47,7 +47,7 @@
                         <img src="asset/images/icon/work-2.png" alt="">
                      </div>
                      <div class="work__card--content">
-                        <h3>We Fulfill and Ship</h3>
+                        <h3>We Fulfill <br> and Ship</h3>
                         <p>Our team picks, packs, and ships following your specifications</p>
                      </div>
                   </div>
@@ -82,7 +82,7 @@
       <!-- integration section start -->
       <section class="integration bg-white">
          <div class="l__container">
-            <div class="row gx-lg-5">
+            <div class="row">
                <div class="col-lg-6 mb-4 mb-lg-0">
                   <div class="integration__img" style="background-image: url('asset/images/system-integration/system.png');">
                      <!-- <img src="asset/images/system-integration/system.png" alt=""> -->
@@ -92,11 +92,11 @@
                   <div class="section__title mb-4">
                      <h2>What We Connect With</h2>
                   </div>
-                  <div class="row row-cols-1 row-cols-sm-1 row-cols-md-2 row-cols-lg-2 g-4">
+                  <div class="row row-cols-1 row-cols-sm-1 row-cols-md-2 row-cols-lg-2 g-3">
                      <div class="col">
                         <div class="integration__card integration__card--bg">
                            <div class="integration__card--icon mb-4">
-                              <img src="asset/images/icon/tick.png" alt="">
+                              <img src="asset/images/icon/ecommerce.png" alt="">
                            </div>
                            <div class="integration__card--content">
                               <h3>E-Commerce</h3>
@@ -107,7 +107,7 @@
                      <div class="col">
                         <div class="integration__card integration__card--bg">
                            <div class="integration__card--icon mb-4">
-                              <img src="asset/images/icon/tick.png" alt="">
+                              <img src="asset/images/icon/marketplaces.png" alt="">
                            </div>
                            <div class="integration__card--content">
                               <h3>Marketplaces</h3>
@@ -118,7 +118,7 @@
                      <div class="col">
                         <div class="integration__card integration__card--bg">
                            <div class="integration__card--icon mb-4">
-                              <img src="asset/images/icon/tick.png" alt="">
+                              <img src="asset/images/icon/enterprise-systems.png" alt="">
                            </div>
                            <div class="integration__card--content">
                               <h3>Enterprise Systems</h3>
@@ -129,7 +129,7 @@
                      <div class="col">
                         <div class="integration__card integration__card--bg">
                            <div class="integration__card--icon mb-4">
-                              <img src="asset/images/icon/tick.png" alt="">
+                              <img src="asset/images/icon/custom-systems.png" alt="">
                            </div>
                            <div class="integration__card--content">
                               <h3>Custom Systems</h3>

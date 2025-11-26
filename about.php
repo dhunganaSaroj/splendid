@@ -8,8 +8,8 @@
          <div class="row align-items-center">
             <div class="col-lg-5">
                <div class="banner__right">
-                  <h1>System Integration</h1>
-                  <p>Automatic data flow between your business and our warehouse. Eliminate manual work, reduce errors, and get real-time visibility.</p>
+                  <h1>About Splendid Logistics</h1>
+                  <p>We manage your entire supply chain from product development to global delivery. One partner, complete transparency, dedicated local teams worldwide.</p>
                </div>
             </div>
             <div class="col-lg-6 offset-lg-1">

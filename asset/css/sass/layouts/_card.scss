@@ -73,7 +73,15 @@
       border-radius: 1.25rem;
       height: 100%;
       &--bg {
-         background-color: #F6F9FF
+         background-color: #F6F9FF;
+         padding-inline: 2rem;
+         .integration__card--icon {
+            @include hw(clamp(3.125rem,5vw,5rem), clamp(3.125rem,5vw,5rem));
+            img {
+               @include img(1.5625rem,1.5625rem,contain);
+            }
+
+         }
       }
       &--icon {
          @include hw(3.125rem, 3.125rem);
