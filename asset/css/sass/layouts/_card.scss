@@ -174,7 +174,8 @@
 .offer {
    &__card {
       background-color: #F6F9FF;
-      padding: clamp(1.25rem,3vw,2.5rem) clamp(1.25rem,3vw,2rem);
+      padding: clamp(1.25rem,3vw,2.5rem) clamp(1.25rem,3vw,1.4375rem);
+      border-radius: 1.25rem;
       &--icon {
          @include hw(6.25rem, 6.25rem);
          border-radius: 50%;
@@ -209,6 +210,7 @@
       padding: clamp(1.25rem,8vw,5.75rem) clamp(1.25rem,3vw,1.625rem);
       border-radius: 1.25rem;
       text-align: center;
+      height: 100%;
       &--icon {
          @include hw(7.5rem, 7.5rem);
          border-radius: 50%;
@@ -227,7 +229,6 @@
             @include typography(clamp(1.375rem, 2vw, 1.625rem), 700);
             margin-bottom: 0;
             color: $black;
-            text-transform: capitalize;
          }
       }
    }

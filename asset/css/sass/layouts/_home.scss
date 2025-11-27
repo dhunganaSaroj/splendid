@@ -204,6 +204,13 @@
   }
 }
 
+.page__info {
+  .box {
+    max-width: 54.375rem;
+    margin-inline: auto;
+  }
+}
+
 .page__info--error,
 .page__info {
   background-image: url("../images/bg/ellipse_3.svg");

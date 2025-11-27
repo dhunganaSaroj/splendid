@@ -23,7 +23,7 @@
    <!-- banner section end -->
 
    <!-- about section start -->
-   <section class="about">
+   <section class="about about__page">
       <div class="l__container">
          <div class="row mb-4 mb-lg-0">
             <div class="col-lg-12">
@@ -118,7 +118,7 @@
                      <img src="asset/images/icon/offer-3.png" alt="">
                   </div>
                   <div class="logistic__card--content">
-                     <h3>Food innovation specialists</h3>
+                     <h3>Food <br> innovation specialists</h3>
                   </div>
                </div>
             </div>
@@ -128,7 +128,7 @@
                      <img src="asset/images/icon/offer-3.png" alt="">
                   </div>
                   <div class="logistic__card--content">
-                     <h3>Ideal balance of quality and price</h3>
+                     <h3>Ideal balance <br> of quality and <br> price</h3>
                   </div>
                </div>
             </div>

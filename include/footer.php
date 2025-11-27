@@ -88,3 +88,8 @@
         </div>
     </div>
 </footer>
+
+
+<div class="fixedBtn">
+    <img src="asset/images/icon/msg.png" alt="">
+</div>

@@ -15,6 +15,15 @@
          }
       }
    }
+   &__page {
+      .section__title {
+         max-width: 50rem;
+         margin-bottom: clamp(2.5rem,4vw,4.625rem);
+         .text {
+            max-width: 40.625rem;
+         }
+      }
+   }
    .text {
       color: #535353;
       @include typography(1rem, 300);

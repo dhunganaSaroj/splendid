@@ -1436,14 +1436,14 @@ img {
   color: #F26C38;
 }
 
-.whatsapp {
+.fixedBtn {
   position: fixed;
   bottom: 3.75rem;
   right: 3%;
   z-index: 1;
-  background-color: #25d366;
-  height: 3.125rem;
-  width: 3.125rem;
+  background-color: #032642;
+  height: clamp(3.125rem, 5vw, 5.25rem);
+  width: clamp(3.125rem, 5vw, 5.25rem);
   overflow: hidden;
   display: flex;
   justify-content: center;
@@ -1451,9 +1451,12 @@ img {
   gap: 0;
   border-radius: 50%;
 }
-.whatsapp i {
-  color: #ffffff;
-  font-size: 2rem;
+.fixedBtn img {
+  height: 1.375rem;
+  width: 1.375rem;
+  object-fit: contain;
+  transition: all 0.5s ease;
+  display: block;
 }
 
 .service__card {
@@ -1663,7 +1666,8 @@ img {
 
 .offer__card {
   background-color: #F6F9FF;
-  padding: clamp(1.25rem, 3vw, 2.5rem) clamp(1.25rem, 3vw, 2rem);
+  padding: clamp(1.25rem, 3vw, 2.5rem) clamp(1.25rem, 3vw, 1.4375rem);
+  border-radius: 1.25rem;
 }
 .offer__card--icon {
   height: 6.25rem;
@@ -1701,6 +1705,7 @@ img {
   padding: clamp(1.25rem, 8vw, 5.75rem) clamp(1.25rem, 3vw, 1.625rem);
   border-radius: 1.25rem;
   text-align: center;
+  height: 100%;
 }
 .logistic__card--icon {
   height: 7.5rem;
@@ -1726,7 +1731,6 @@ img {
   font-weight: 700;
   margin-bottom: 0;
   color: #000000;
-  text-transform: capitalize;
 }
 
 .office__card {
@@ -1989,6 +1993,11 @@ img {
 }
 .integration__img img {
   object-fit: cover;
+}
+
+.page__info .box {
+  max-width: 54.375rem;
+  margin-inline: auto;
 }
 
 .page__info--error,
@@ -2536,6 +2545,13 @@ img {
 .about__index .section__title h2 {
   font-size: clamp(2.5rem, 4vw, 3.125rem);
   font-weight: 700;
+}
+.about__page .section__title {
+  max-width: 50rem;
+  margin-bottom: clamp(2.5rem, 4vw, 4.625rem);
+}
+.about__page .section__title .text {
+  max-width: 40.625rem;
 }
 .about .text {
   color: #535353;
